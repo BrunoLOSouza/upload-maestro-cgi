@@ -78,6 +78,9 @@ const allan = app.supervisores.find(s=>s.responsavel==='ALLAN LEVATI');
 app.cias={};
 for(const u of app.config.unidades) for(const f of u.arquivos) app.cias[f]=data(f.replace('.json',''));
 const sourceRules=XLSX.utils.sheet_to_json(model.Sheets['CONSULTA - SLA E POSTOS']);
+// User-confirmed update supersedes these six asterisk values in the workbook.
+sourceRules.push({...sourceRules.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
+for(const row of sourceRules) if(row['Unidade de gestão / Cliente']==='LATAM Linhas Aéreas - Varredura BR'&&row.Atendimento==='LATAM CARGO'&&['BEL','FLN','FOR','NVT','VIX'].includes(row.Base)) row['Controle de Acesso Rampa 1']=240;
 const sourceNames={
   copa:'COPA Linhas Aéreas - Varredura BR', gol:'GOL Linhas Aéreas - Varredura BR',
   azul:'AZUL Linhas Aéreas - Varredura BR', latam:'LATAM Linhas Aéreas - Varredura BR',

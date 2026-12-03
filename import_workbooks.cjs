@@ -123,6 +123,8 @@ for (const label of units) {
       };
     }
   }
+  if (matchKey(label) === 'LATAM LINHAS AEREAS - VARREDURA BR')
+    require('./apply_operational_updates.cjs').applyOperationalUpdates(chaves, routes);
   save(filename, {rotas: routes, destino_tipo: 'input'});
   newUnits.push({id, label, arquivos: [filename]});
 }

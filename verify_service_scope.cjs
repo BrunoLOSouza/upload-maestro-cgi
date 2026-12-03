@@ -24,6 +24,8 @@ const workbookName=process.env.OPERA_WORKBOOK || fs.readdirSync(downloads).find(
 assert.ok(workbookName,'Planilha de referência SLA não encontrada');
 const workbook=XLSX.readFile(path.resolve(downloads,workbookName));const rows=XLSX.utils.sheet_to_json(workbook.Sheets['CONSULTA - SLA E POSTOS']||workbook.Sheets[workbook.SheetNames[0]]);
 const sourceLabel=label=>label==='Inspeção Bagagens'?'Inspeção de Bagagem':label;
+rows.push({...rows.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
+for(const row of rows) if(row['Unidade de gestão / Cliente']==='LATAM Linhas Aéreas - Varredura BR'&&row.Atendimento==='LATAM CARGO'&&['BEL','FLN','FOR','NVT','VIX'].includes(row.Base)) row['Controle de Acesso Rampa 1']=240;
 let audited=0,rules=0;
 for(const row of rows.filter(r=>r.Ativo==='SIM')){
  const unit=app.config.unidades.find(u=>normalize(u.label)===normalize(row['Unidade de gestão / Cliente']));

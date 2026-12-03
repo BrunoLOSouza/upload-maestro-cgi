@@ -101,6 +101,12 @@
       "classificacao": "VARREDURA",
       "responsavel": "ESVALDO DE SOUSA SILVA",
       "responsavel_origem": "Esvaldo Sousa"
+    },
+    {
+      "base_atend": "FOR",
+      "classificacao": "TECA",
+      "responsavel": "Janderson Henrique de Santana",
+      "responsavel_origem": "Ana Ferreira"
     }
   ],
   "destino_tipo": "input"
