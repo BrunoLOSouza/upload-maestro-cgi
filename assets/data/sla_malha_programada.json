@@ -1279,9 +1279,10 @@
     "LATAM LINHAS AÉREAS - VARREDURA BR|BEL|*|LATAM CARGO|Controle de Acesso Rampa 1": {
       "sla_upload": -240,
       "sla_contratual": 240,
-      "manual_input": true,
+      "manual_input": false,
       "observation": "Sob demanda",
-      "source_row": 7
+      "source_row": 7,
+      "source_manual_input": true
     },
     "LATAM LINHAS AÉREAS - VARREDURA BR|BSB|*|INTERNACIONAL|Controle de Acesso Rampa 1": {
       "sla_upload": -180,
@@ -1335,9 +1336,10 @@
     "LATAM LINHAS AÉREAS - VARREDURA BR|FLN|*|LATAM CARGO|Controle de Acesso Rampa 1": {
       "sla_upload": -240,
       "sla_contratual": 240,
-      "manual_input": true,
+      "manual_input": false,
       "observation": "Sob demanda",
-      "source_row": 19
+      "source_row": 19,
+      "source_manual_input": true
     },
     "LATAM LINHAS AÉREAS - VARREDURA BR|FOR|*|INTERNACIONAL|Controle de Acesso Rampa 1": {
       "sla_upload": -180,
@@ -1510,9 +1512,10 @@
     "LATAM LINHAS AÉREAS - VARREDURA BR|FOR|*|LATAM CARGO|Controle de Acesso Rampa 1": {
       "sla_upload": -240,
       "sla_contratual": 240,
-      "manual_input": true,
+      "manual_input": false,
       "observation": "Sob demanda",
-      "source_row": 27
+      "source_row": 27,
+      "source_manual_input": true
     },
     "LATAM LINHAS AÉREAS - VARREDURA BR|MCZ|*|INTERNACIONAL|Controle de Acesso Rampa 1": {
       "sla_upload": -120,
@@ -1573,9 +1576,10 @@
     "LATAM LINHAS AÉREAS - VARREDURA BR|NVT|*|LATAM CARGO|Controle de Acesso Rampa 1": {
       "sla_upload": -240,
       "sla_contratual": 240,
-      "manual_input": true,
+      "manual_input": false,
       "observation": "Sob demanda",
-      "source_row": 62
+      "source_row": 62,
+      "source_manual_input": true
     },
     "LATAM LINHAS AÉREAS - VARREDURA BR|POA|*|INTERNACIONAL|Controle de Acesso Rampa 1": {
       "sla_upload": -180,
@@ -1615,9 +1619,10 @@
     "LATAM LINHAS AÉREAS - VARREDURA BR|VIX|*|LATAM CARGO|Controle de Acesso Rampa 1": {
       "sla_upload": -240,
       "sla_contratual": 240,
-      "manual_input": true,
+      "manual_input": false,
       "observation": "Sob demanda",
-      "source_row": 91
+      "source_row": 91,
+      "source_manual_input": true
     },
     "LATAM LINHAS AÉREAS - VARREDURA BR|DOU|*|INSPEÇÃO DE BAGAGEM|Inspeção Bagagens": {
       "sla_upload": -360,
@@ -1709,6 +1714,14 @@
       "manual_input": false,
       "observation": "Inicio dia 26/10/2026",
       "source_row": 77
+    },
+    "LATAM LINHAS AÉREAS - VARREDURA BR|FOR|*|TECA|Inspeção Cargas": {
+      "sla_upload": -240,
+      "sla_contratual": 240,
+      "manual_input": false,
+      "source_manual_input": true,
+      "observation": "",
+      "source_reference": "Atualização operacional confirmada por imagem em 03/12/2026"
     }
   }
 }
