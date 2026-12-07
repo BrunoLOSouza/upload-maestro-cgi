@@ -4,109 +4,127 @@
       "base_atend": "BSB",
       "classificacao": "INTERNACIONAL TURN",
       "responsavel": "Antônio Marcos Rodrigues Lino",
-      "responsavel_origem": "Antônio Lino"
+      "responsavel_origem": "Antônio Marcos Rodrigues Lino",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "BSB",
       "classificacao": "INTERNACIONAL RON CHEGADA",
       "responsavel": "Antônio Marcos Rodrigues Lino",
-      "responsavel_origem": "Antônio Lino"
+      "responsavel_origem": "Antônio Marcos Rodrigues Lino",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "BSB",
       "classificacao": "INTERNACIONAL RON PARTIDA",
       "responsavel": "Antônio Marcos Rodrigues Lino",
-      "responsavel_origem": "Antônio Lino"
+      "responsavel_origem": "Antônio Marcos Rodrigues Lino",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "GIG",
       "classificacao": "INTERNACIONAL TURN",
       "responsavel": "ESVALDO DE SOUSA SILVA",
-      "responsavel_origem": "Esvaldo Sousa"
+      "responsavel_origem": "ESVALDO DE SOUSA SILVA",
+      "setor": "Operacional AZUL Virtual"
     },
     {
       "base_atend": "GIG",
       "classificacao": "INTERNACIONAL RON CHEGADA",
       "responsavel": "ESVALDO DE SOUSA SILVA",
-      "responsavel_origem": "Esvaldo Sousa"
+      "responsavel_origem": "ESVALDO DE SOUSA SILVA",
+      "setor": "Operacional AZUL Virtual"
     },
     {
       "base_atend": "GIG",
       "classificacao": "INTERNACIONAL RON PARTIDA",
       "responsavel": "ESVALDO DE SOUSA SILVA",
-      "responsavel_origem": "Esvaldo Sousa"
+      "responsavel_origem": "ESVALDO DE SOUSA SILVA",
+      "setor": "Operacional AZUL Virtual"
     },
     {
       "base_atend": "GRU",
       "classificacao": "INTERNACIONAL RON CHEGADA",
       "responsavel": "ALLAN LEVATI",
-      "responsavel_origem": "Allan Levati"
+      "responsavel_origem": "Allan Levati",
+      "setor": "Operacional GOL Virtual"
     },
     {
       "base_atend": "GRU",
       "classificacao": "INTERNACIONAL RON PARTIDA",
       "responsavel": "ALLAN LEVATI",
-      "responsavel_origem": "Allan Levati"
+      "responsavel_origem": "Allan Levati",
+      "setor": "Operacional GOL Virtual"
     },
     {
       "base_atend": "GRU",
       "classificacao": "INTERNACIONAL TURN",
       "responsavel": "ALLAN LEVATI",
-      "responsavel_origem": "Allan Levati"
+      "responsavel_origem": "Allan Levati",
+      "setor": "Operacional GOL Virtual"
     },
     {
       "base_atend": "MAO",
       "classificacao": "INTERNACIONAL TURN",
       "responsavel": "Gustavo De Castro Rocha",
-      "responsavel_origem": "Gustavo Rocha"
+      "responsavel_origem": "Gustavo De Castro Rocha ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "MAO",
       "classificacao": "INTERNACIONAL RON CHEGADA",
       "responsavel": "Gustavo De Castro Rocha",
-      "responsavel_origem": "Gustavo Rocha"
+      "responsavel_origem": "Gustavo De Castro Rocha ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "MAO",
       "classificacao": "INTERNACIONAL RON PARTIDA",
       "responsavel": "Gustavo De Castro Rocha",
-      "responsavel_origem": "Gustavo Rocha"
+      "responsavel_origem": "Gustavo De Castro Rocha ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "POA",
       "classificacao": "INTERNACIONAL TURN",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Bruna Rafaelle Da Silva",
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "POA",
       "classificacao": "INTERNACIONAL RON CHEGADA",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Bruna Rafaelle Da Silva",
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "POA",
       "classificacao": "INTERNACIONAL RON PARTIDA",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Bruna Rafaelle Da Silva",
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "SSA",
       "classificacao": "INTERNACIONAL TURN",
       "responsavel": "Emerson Nascimento Da Franca",
-      "responsavel_origem": "Emerson França"
+      "responsavel_origem": "Emerson Nascimento Da Franca",
+      "setor": "Apoio Administrativo Virtual"
     },
     {
       "base_atend": "SSA",
       "classificacao": "INTERNACIONAL RON CHEGADA",
       "responsavel": "Emerson Nascimento Da Franca",
-      "responsavel_origem": "Emerson França"
+      "responsavel_origem": "Emerson Nascimento Da Franca",
+      "setor": "Apoio Administrativo Virtual"
     },
     {
       "base_atend": "SSA",
       "classificacao": "INTERNACIONAL RON PARTIDA",
       "responsavel": "Emerson Nascimento Da Franca",
-      "responsavel_origem": "Emerson França"
+      "responsavel_origem": "Emerson Nascimento Da Franca",
+      "setor": "Apoio Administrativo Virtual"
     }
   ],
   "destino_tipo": "input"

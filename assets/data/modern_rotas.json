@@ -4,7 +4,8 @@
       "base_atend": "SSA",
       "classificacao": "CARGUEIRO",
       "responsavel": "Emerson Nascimento Da Franca",
-      "responsavel_origem": "Emerson França"
+      "responsavel_origem": "Emerson Nascimento Da Franca",
+      "setor": "Operacional Virtual"
     }
   ],
   "destino_tipo": "input"

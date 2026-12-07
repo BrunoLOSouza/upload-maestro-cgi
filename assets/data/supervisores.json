@@ -192,6 +192,49 @@
       {
         "unidade": "LATAM Linhas Aéreas - Varredura BR",
         "setor": "Operacional COPA Virtual Brasília"
+      },
+      {
+        "unidade": "COPA LINHAS AÉREAS - VARREDURA BR",
+        "setor": "Operacional LATAM Virtual"
+      }
+    ]
+  },
+  {
+    "responsavel": "Márcio Drummond Martins Araujo",
+    "unidades": [
+      {
+        "unidade": "GOL LINHAS AÉREAS - VARREDURA BR",
+        "setor": "Operacional LATAM Virtual"
+      },
+      {
+        "unidade": "LATAM Linhas Aéreas - Varredura BR",
+        "setor": "Operacional LATAM Virtual"
+      }
+    ]
+  },
+  {
+    "responsavel": "Ana Beatriz Fernandes Ferreira",
+    "unidades": [
+      {
+        "unidade": "GOL LINHAS AÉREAS - VARREDURA BR",
+        "setor": "Operacional LATAM Virtual"
+      },
+      {
+        "unidade": "LATAM Linhas Aéreas - Varredura BR",
+        "setor": "Operacional COPA Virtual Brasília"
+      }
+    ]
+  },
+  {
+    "responsavel": "Brenda Mackeyne De Oliveira Coelho",
+    "unidades": [
+      {
+        "unidade": "GOL LINHAS AÉREAS - VARREDURA BR",
+        "setor": "Operacional Curitiba"
+      },
+      {
+        "unidade": "LATAM Linhas Aéreas - Varredura BR",
+        "setor": "Operacional COPA Virtual Brasília"
       }
     ]
   }
