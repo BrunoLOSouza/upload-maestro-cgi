@@ -60,6 +60,8 @@ export interface SlaConfig {
 export interface Rota {
   responsavel?: string | null;
   responsavel_origem?: string;
+  /** Setor informado na consulta para esta unidade/base (grafia oficial da BASE). */
+  setor?: string;
   base_atend: string;
   base_dest?: string;
   classificacao: string;

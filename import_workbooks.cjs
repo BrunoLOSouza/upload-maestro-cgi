@@ -43,11 +43,13 @@ save('supervisores.json', [...supervisors.values()]);
 save('colaboradores.json', [...new Set(base.map(r => r.APACS).filter(Boolean))]);
 // Matching is internal only: output labels always come unchanged from BASE.
 const matchKey = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
-const rulesSheet = sla.Sheets['CONSULTA - SLA E POSTOS'] || sla.Sheets[sla.SheetNames[0]];
+// A aba pode vir como "CONSULTA - SLA E POSTOS" ou "CONSULTA - SLA E POSTOS SERVIÇO".
+const rulesSheet = sla.Sheets[sla.SheetNames.find(name => name.startsWith('CONSULTA - SLA E POSTOS')) || sla.SheetNames[0]];
 const rules = XLSX.utils.sheet_to_json(rulesSheet);
 const slaHeaders = XLSX.utils.sheet_to_json(rulesSheet, {header: 1})[0];
 if (!slaHeaders.includes('SLA + ou -') || !slaHeaders.includes('Obs')) throw new Error('Aba de consulta SLA inválida.');
-const slaServiceHeaders = slaHeaders.slice(7, slaHeaders.indexOf('Obs'));
+// Postos ficam entre "SLA + ou -" e "Obs"; colunas informativas anteriores (ex.: Telefone) não são lidas.
+const slaServiceHeaders = slaHeaders.slice(slaHeaders.indexOf('SLA + ou -') + 1, slaHeaders.indexOf('Obs'));
 // The consultation and upload tabs name this same post differently. Keep the
 // exact upload spelling and use an explicit source-column mapping internally.
 const sourceService = label => label === 'Inspeção Bagagens' ? 'Inspeção de Bagagem' : label;
@@ -75,18 +77,48 @@ const supervisorOverrides = new Map([
   [matchKey('Marcio Drumond'), 'Janderson Henrique de Santana'],
   [matchKey('Ana Ferreira'), 'Janderson Henrique de Santana']
 ]);
+// A consulta informa o setor de cada linha (unidade/base). Usa-se sempre a grafia oficial
+// da BASE; diferenças de acento, espaço, maiúsculas ou até 2 letras são aceitas se houver um único setor.
+const baseSectors = [...new Set(base.map(row => row['Setor Responsável']).filter(Boolean))];
+const compactKey = s => matchKey(s || '').replace(/ /g, '');
+const editDistance = (a, b) => {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+};
+function officialSector(value) {
+  if (!value) return null;
+  const exact = baseSectors.filter(s => s === value || compactKey(s) === compactKey(value));
+  if (exact.length) return exact.find(s => s === value) || exact[0];
+  const close = baseSectors.filter(s => editDistance(compactKey(s), compactKey(value)) <= 2);
+  return close.length === 1 ? close[0] : null;
+}
+// Pessoa indicada na consulta que consta na BASE apenas como colaborador (APACS): mantém a grafia da BASE.
+const collaboratorName = new Map(base.map(row => row.APACS).filter(Boolean).map(name => [matchKey(name), name]));
 function supervisorFor(rule, label, sourceRow) {
   const sourceName = rule['Responsável'];
   const tokens = nameTokens(sourceName || '');
   const override = supervisorOverrides.get(matchKey(sourceName || ''));
   const candidates = override ? [...supervisors.values()].filter(s => s.responsavel === override) :
     [...supervisors.values()].filter(s => tokens.length > 0 && tokens.every(t => nameTokens(s.responsavel).includes(t)));
-  const candidate = candidates.length === 1 ? candidates[0] : null;
+  let candidate = candidates.length === 1 ? candidates[0] : null;
+  const setor = override ? null : officialSector(rule['Setor Responsavel']);
+  if (!candidate && !override && setor && collaboratorName.has(matchKey(sourceName || ''))) {
+    const name = collaboratorName.get(matchKey(sourceName));
+    if (!supervisors.has(name)) supervisors.set(name, {responsavel: name, unidades: []});
+    candidate = supervisors.get(name);
+  }
+  // Responsável sem vínculo com esta unidade na BASE: o setor informado na consulta cria o vínculo.
+  if (candidate && setor && !candidate.unidades.some(u => u.unidade === label && u.setor))
+    candidate.unidades.push({unidade: label, setor});
   const link = candidate?.unidades.find(u => u.unidade === label && u.setor);
   if (!link) supervisorPending.push({source_row:sourceRow, unidade:label, base:rule.Base,
     responsavel_origem:sourceName, candidato:candidate?.responsavel || null,
     motivo:candidate ? 'Responsável sem setor vinculado a esta unidade na BASE.' : 'Nome sem correspondência única na BASE.'});
-  return {responsavel:link ? candidate.responsavel : null, responsavel_origem:sourceName};
+  return {responsavel:link ? candidate.responsavel : null, responsavel_origem:sourceName,
+    ...(link && setor ? {setor} : {})};
 }
 for (const label of units) {
   const previous = config.unidades.find(u => matchKey(u.label) === matchKey(label));
@@ -129,6 +161,8 @@ for (const label of units) {
   newUnits.push({id, label, arquivos: [filename]});
 }
 config.unidades = newUnits;
+// Regravado após a consulta, que pode acrescentar vínculos unidade/setor.
+save('supervisores.json', [...supervisors.values()]);
 save('config.json', config);
 save('sla_malha_programada.json', {chaves});
 save('import_pending.json', pending);

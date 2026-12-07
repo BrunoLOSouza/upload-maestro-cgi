@@ -377,10 +377,14 @@ export class AppComponent implements OnInit, OnDestroy {
     const unit = this.config?.unidades.find(u => u.id === this.selCiaId);
     if (!unit || unit.label !== this.currentCiaData?.unidade) return undefined;
     const base = this.isBaseAtendInput ? this.inputBaseAtendVal.trim() : this.selBaseVal;
-    if (!base || !this.currentCiaData.rotas.some(route =>
-      route.base_atend === base && route.responsavel === this.selSupervisorName)) return undefined;
-    return this.supervisores.find(s => s.responsavel === this.selSupervisorName)
+    const routes = base ? this.currentCiaData.rotas.filter(route =>
+      route.base_atend === base && route.responsavel === this.selSupervisorName) : [];
+    if (!routes.length) return undefined;
+    const link = this.supervisores.find(s => s.responsavel === this.selSupervisorName)
       ?.unidades.find(u => u.unidade === unit.label && !!u.setor);
+    // O setor da consulta pode variar por base; sem ele, vale o setor do vínculo na BASE.
+    const routeSetor = routes.find(route => route.setor)?.setor;
+    return link && routeSetor ? {...link, setor: routeSetor} : link;
   }
 
   public onBaseChange(): void {

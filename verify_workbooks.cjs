@@ -19,7 +19,14 @@ for (const supervisor of data('supervisores')) {
     .map(r => ({unidade: r['Unidade de Gestão'], setor: r['Setor Responsável']}));
   if(supervisor.responsavel==='Bruna Rafaelle Da Silva')
     expected.push({unidade:'LATAM Linhas Aéreas - Varredura BR',setor:'Operacional COPA Virtual Brasília'});
-  assert.deepEqual(supervisor.unidades, expected.filter((e, i) => expected.findIndex(x => x.unidade === e.unidade && x.setor === e.setor) === i));
+  const fromBase = expected.filter((e, i) => expected.findIndex(x => x.unidade === e.unidade && x.setor === e.setor) === i);
+  assert.deepEqual(supervisor.unidades.slice(0, fromBase.length), fromBase);
+  // Vínculos adicionais só podem vir da consulta: mesma pessoa, unidade e setor de uma rota importada.
+  for (const link of supervisor.unidades.slice(fromBase.length)) {
+    const unit = data('config').unidades.find(u => u.label === link.unidade);
+    assert.ok(unit && unit.arquivos.some(f => data(f.replace('.json','')).rotas.some(r => r.responsavel === supervisor.responsavel && r.setor === link.setor)),
+      `Vínculo sem origem na consulta: ${link.unidade}`);
+  }
 }
 let workbook;
 function load(file, extra = {}) {
@@ -77,9 +84,11 @@ app.selBaseVal='ZZZ'; assert.equal(app.isAddRowValid,false); app.selBaseVal=vali
 const allan = app.supervisores.find(s=>s.responsavel==='ALLAN LEVATI');
 app.cias={};
 for(const u of app.config.unidades) for(const f of u.arquivos) app.cias[f]=data(f.replace('.json',''));
-const sourceRules=XLSX.utils.sheet_to_json(model.Sheets['CONSULTA - SLA E POSTOS']);
+const sourceRules=XLSX.utils.sheet_to_json(model.Sheets[model.SheetNames.find(n=>n.startsWith('CONSULTA - SLA E POSTOS'))]);
 // User-confirmed update supersedes these six asterisk values in the workbook.
-sourceRules.push({...sourceRules.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
+const tecaRow=sourceRules.find(r=>r.Base==='FOR'&&r.Atendimento==='TECA');
+if(tecaRow) tecaRow['Inspeção Cargas']=240;
+else sourceRules.push({...sourceRules.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
 for(const row of sourceRules) if(row['Unidade de gestão / Cliente']==='LATAM Linhas Aéreas - Varredura BR'&&row.Atendimento==='LATAM CARGO'&&['BEL','FLN','FOR','NVT','VIX'].includes(row.Base)) row['Controle de Acesso Rampa 1']=240;
 const sourceNames={
   copa:'COPA Linhas Aéreas - Varredura BR', gol:'GOL Linhas Aéreas - Varredura BR',
@@ -129,6 +138,19 @@ for(const configUnit of app.config.unidades){
       assert.equal(app.autoSetorText,link.setor,`Setor incorreto: ${configUnit.id}/${selectedBase}`);
     }
     assert.deepEqual([...new Set(app.currentCiaData.rotas.filter(r=>r.base_atend===selectedBase).map(r=>r.responsavel_origem))],expectedNames);
+    // Setor da consulta por unidade/base, na grafia oficial da BASE, é o que segue para o upload.
+    const compact=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,'');
+    const sheetSectors=[...new Set(expectedRoutes.filter(r=>r.Base===selectedBase).map(r=>r['Setor Responsavel']).filter(Boolean))];
+    const routeSectors=[...new Set(app.currentCiaData.rotas.filter(r=>r.base_atend===selectedBase).map(r=>r.setor).filter(Boolean))];
+    if(sheetSectors.length && !expectedNames.some(n=>overrides[n])){
+      assert.equal(routeSectors.length,1,`Setor por base: ${configUnit.id}/${selectedBase}`);
+      assert.ok(sourceBase.some(r=>r['Setor Responsável']===routeSectors[0]),`Setor fora da BASE: ${configUnit.id}/${selectedBase}`);
+      const distance=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+        for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];};
+      assert.ok(sheetSectors.every(s=>distance(compact(s),compact(routeSectors[0]))<=2),`Setor diferente da consulta: ${configUnit.id}/${selectedBase}`);
+      app.selSupervisorName=mappedNames[0]; app.onSupervisorChange();
+      assert.equal(app.autoSetorText,routeSectors[0],`Setor exibido: ${configUnit.id}/${selectedBase}`);
+    }
     const linked=mappedNames.includes(allan.responsavel);
     app.selSupervisorName=allan.responsavel; app.onSupervisorChange();
     assert.equal(app.selSupervisorName,linked?allan.responsavel:'');

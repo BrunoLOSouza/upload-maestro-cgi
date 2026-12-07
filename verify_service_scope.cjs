@@ -22,9 +22,11 @@ function context(unit,base,classification){
 const downloads=path.join(process.env.USERPROFILE||'C:/Users/brunosouza.7','Downloads');
 const workbookName=process.env.OPERA_WORKBOOK || fs.readdirSync(downloads).find(n=>n.startsWith('SLA ')&&n.endsWith('.xlsx'));
 assert.ok(workbookName,'Planilha de referência SLA não encontrada');
-const workbook=XLSX.readFile(path.resolve(downloads,workbookName));const rows=XLSX.utils.sheet_to_json(workbook.Sheets['CONSULTA - SLA E POSTOS']||workbook.Sheets[workbook.SheetNames[0]]);
+const workbook=XLSX.readFile(path.resolve(downloads,workbookName));const rows=XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames.find(n=>n.startsWith('CONSULTA - SLA E POSTOS'))||workbook.SheetNames[0]]);
 const sourceLabel=label=>label==='Inspeção Bagagens'?'Inspeção de Bagagem':label;
-rows.push({...rows.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
+const tecaRow=rows.find(r=>r.Base==='FOR'&&r.Atendimento==='TECA');
+if(tecaRow) tecaRow['Inspeção Cargas']=240;
+else rows.push({...rows.find(r=>r.Base==='FOR'&&r.Atendimento==='LATAM CARGO'),Atendimento:'TECA','Controle de Acesso Rampa 1':undefined,'Inspeção Cargas':240,Obs:''});
 for(const row of rows) if(row['Unidade de gestão / Cliente']==='LATAM Linhas Aéreas - Varredura BR'&&row.Atendimento==='LATAM CARGO'&&['BEL','FLN','FOR','NVT','VIX'].includes(row.Base)) row['Controle de Acesso Rampa 1']=240;
 let audited=0,rules=0;
 for(const row of rows.filter(r=>r.Ativo==='SIM')){

@@ -3,110 +3,128 @@
     {
       "base_atend": "BEL",
       "classificacao": "LATAM CARGO",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Marcio Drumond"
+      "responsavel": "Márcio Drummond Martins Araujo",
+      "responsavel_origem": "Márcio Drummond Martins Araujo",
+      "setor": "Operacional LATAM Virtual"
     },
     {
       "base_atend": "BSB",
       "classificacao": "INTERNACIONAL",
       "responsavel": "Antônio Marcos Rodrigues Lino",
-      "responsavel_origem": "Antônio Lino"
+      "responsavel_origem": "Antônio Marcos Rodrigues Lino",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "CWB",
       "classificacao": "INTERNACIONAL",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Brenda Mackeyne De Oliveira Coelho",
+      "responsavel_origem": "Brenda Mackeyne De Oliveira Coelho",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FLN",
       "classificacao": "INTERNACIONAL",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Brenda Mackeyne De Oliveira Coelho",
+      "responsavel_origem": "Brenda Mackeyne De Oliveira Coelho",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FLN",
       "classificacao": "LATAM CARGO",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Brenda Mackeyne De Oliveira Coelho",
+      "responsavel_origem": "Brenda Mackeyne De Oliveira Coelho",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FOR",
       "classificacao": "INTERNACIONAL",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Ana Ferreira"
+      "responsavel": "Ana Beatriz Fernandes Ferreira",
+      "responsavel_origem": "Ana Beatriz Fernandes Ferreira",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FOR",
       "classificacao": "INTERNACIONAL EUA",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Ana Ferreira"
+      "responsavel": "Ana Beatriz Fernandes Ferreira",
+      "responsavel_origem": "Ana Beatriz Fernandes Ferreira",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FOR",
       "classificacao": "INTERNACIONAL EUR",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Ana Ferreira"
+      "responsavel": "Ana Beatriz Fernandes Ferreira",
+      "responsavel_origem": "Ana Beatriz Fernandes Ferreira",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "FOR",
       "classificacao": "LATAM CARGO",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Ana Ferreira"
+      "responsavel": "Ana Beatriz Fernandes Ferreira",
+      "responsavel_origem": "Ana Beatriz Fernandes Ferreira",
+      "setor": "Operacional COPA Virtual Brasília"
+    },
+    {
+      "base_atend": "FOR",
+      "classificacao": "TECA",
+      "responsavel": "Ana Beatriz Fernandes Ferreira",
+      "responsavel_origem": "Ana Beatriz Fernandes Ferreira",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "MCZ",
       "classificacao": "INTERNACIONAL",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Marcio Drumond"
+      "responsavel": "Márcio Drummond Martins Araujo",
+      "responsavel_origem": "Márcio Drummond Martins Araujo",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "NAT",
       "classificacao": "INTERNACIONAL",
       "responsavel": "Bruna Rafaelle Da Silva",
-      "responsavel_origem": "Bruna Silva"
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "NVT",
       "classificacao": "LATAM CARGO",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Bruna Rafaelle Da Silva",
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "POA",
       "classificacao": "INTERNACIONAL",
-      "responsavel": "ANDRESSA DOS SANTOS BARBOSA",
-      "responsavel_origem": "Brenda Coelho"
+      "responsavel": "Bruna Rafaelle Da Silva",
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "REC",
       "classificacao": "INTERNACIONAL",
       "responsavel": "Bruna Rafaelle Da Silva",
-      "responsavel_origem": "Bruna Silva"
+      "responsavel_origem": "Bruna Rafaelle da Silva ",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "VIX",
       "classificacao": "LATAM CARGO",
       "responsavel": "ESVALDO DE SOUSA SILVA",
-      "responsavel_origem": "Esvaldo Sousa"
+      "responsavel_origem": "ESVALDO DE SOUSA SILVA",
+      "setor": "Operacional AZUL Virtual"
     },
     {
       "base_atend": "DOU",
       "classificacao": "INSPEÇÃO DE BAGAGEM",
       "responsavel": "Antônio Marcos Rodrigues Lino",
-      "responsavel_origem": "Antônio Lino"
+      "responsavel_origem": "Antônio Marcos Rodrigues Lino",
+      "setor": "Operacional COPA Virtual Brasília"
     },
     {
       "base_atend": "VIX",
       "classificacao": "VARREDURA",
       "responsavel": "ESVALDO DE SOUSA SILVA",
-      "responsavel_origem": "Esvaldo Sousa"
-    },
-    {
-      "base_atend": "FOR",
-      "classificacao": "TECA",
-      "responsavel": "Janderson Henrique de Santana",
-      "responsavel_origem": "Ana Ferreira"
+      "responsavel_origem": "ESVALDO DE SOUSA SILVA",
+      "setor": "Operacional AZUL Virtual"
     }
   ],
   "destino_tipo": "input"

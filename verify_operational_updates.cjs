@@ -15,7 +15,8 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
   assert.deepEqual(app.availableServices.map(s=>s.label),[expected],base+'/'+classification);
   app.addServicoItem(expected,app.colaboradores[0]);const selected=app.selectedServices[0];
   assert.equal(selected.slaUpload,-240);assert.equal(selected.slaContratual,240);assert.equal(selected.manualInput,false);assert.equal(app.isAddRowValid,true,app.addRowHint);
-  if(classification==='TECA'){assert.equal(app.selSupervisorName,'Janderson Henrique de Santana');assert.equal(app.autoSetorText,app.supervisores.find(s=>s.responsavel===app.selSupervisorName).unidades.find(u=>u.unidade===app.currentCiaData.unidade).setor);}
+  // TECA segue o supervisor e o setor da rota LATAM CARGO de FOR (vínculo de referência do ajuste).
+  if(classification==='TECA'){const reference=routes.find(r=>r.base_atend==='FOR'&&r.classificacao==='LATAM CARGO');assert.ok(reference.responsavel);assert.equal(app.selSupervisorName,reference.responsavel);assert.equal(app.autoSetorText,reference.setor||app.supervisores.find(s=>s.responsavel===app.selSupervisorName).unidades.find(u=>u.unidade===app.currentCiaData.unidade).setor);}
  }
  // Other asterisk rules remain manual and inactive GIG/GOL MELI stays unavailable.
  const manual=Object.entries(keys).filter(([,rule])=>rule.manual_input);assert.equal(manual.length,19);
